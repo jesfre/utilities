@@ -398,7 +398,8 @@ public class SvnLogExtractor {
 
 				// Comments
 				if(StringUtils.isNotBlank(line)) {
-					ticket = line.substring(0, line.indexOf(' '));
+					int spaceIndex = line.indexOf(' ');
+					ticket = spaceIndex >= 0 ? line.substring(0, spaceIndex) : line;
 					if (comments.length() > 0) {
 						comments.append("\n");
 					}					
